@@ -19,24 +19,24 @@ new class extends Component {
 
 <div class="min-h-screen bg-gray-50">
     <div class="max-w-5xl mx-auto space-y-6">
-        <!-- Judul -->
+        <!-- Title -->
         <h2 class="text-2xl font-bold text-gray-900">Dashboard</h2>
 
-        <!-- Saldo -->
+        <!-- Balance -->
         <div class="bg-white p-6 rounded-2xl shadow-md">
-            <p class="text-gray-700 font-medium">Saldo Anda</p>
-            <p class="text-3xl font-bold text-blue-600 mt-2">Rp {{ number_format($balance, 0, ',', '.') }}</p>
+            <p class="text-gray-700 font-medium">Your Balance</p>
+            <p class="text-3xl font-bold text-blue-600 mt-2">₱{{ number_format($balance, 2) }}</p>
         </div>
 
-        <!-- Pesanan Terbaru -->
+        <!-- Recent Orders -->
         <div class="bg-white p-6 rounded-2xl shadow-md">
-            <h3 class="text-lg font-semibold mb-4 text-gray-900">Pesanan Terbaru</h3>
+            <h3 class="text-lg font-semibold mb-4 text-gray-900">Recent Orders</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm border-collapse">
                     <thead>
                         <tr class="text-gray-600 border-b border-gray-200">
-                            <th class="pb-2 text-left">Layanan</th>
-                            <th class="pb-2 text-left">Jumlah</th>
+                            <th class="pb-2 text-left">Service</th>
+                            <th class="pb-2 text-left">Quantity</th>
                             <th class="pb-2 text-center">Status</th>
                         </tr>
                     </thead>
@@ -61,7 +61,7 @@ new class extends Component {
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="py-4 text-center text-gray-500">Belum ada pesanan</td>
+                                <td colspan="3" class="py-4 text-center text-gray-500">No orders yet</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -69,12 +69,11 @@ new class extends Component {
             </div>
         </div>
 
-        <!-- Tombol Buat Pesanan Baru -->
+        <!-- New Order Button -->
         <div class="pt-2">
-            <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-xl shadow-md font-semibold transition">
-                + Buat Pesanan Baru
+            <a href="{{ route('user.order.index') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-xl shadow-md font-semibold transition">
+                + New Order
             </a>
         </div>
     </div>
 </div>
-
