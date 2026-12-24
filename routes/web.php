@@ -73,4 +73,14 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     // Volt::route('orders', 'user.orders')->name('user.orders');
 });
 
+// TEMPORARY: Gawing Admin ang unang account (buburahin natin pagkatapos!)
+Route::get('/make-me-admin', function () {
+    $user = auth()->user();
+    if (! $user) {
+        return redirect()->route('login');
+    }
+    $user->update(['role' => 'admin']);
+    return 'Success! Admin ka na. Pumunta sa /admin/providers o /admin/payments';
+})->middleware('auth');
+
 require __DIR__.'/auth.php';
