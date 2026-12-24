@@ -52,6 +52,8 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     // contoh admin dashboard (Volt)
     Volt::route('admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+    Volt::route('admin/providers', 'admin.providers')->name('admin.providers');
+    Volt::route('admin/payments', 'admin.payments')->name('admin.payments');
 
     // route admin lain:
     // Volt::route('admin/users', 'admin.users')->name('admin.users');
