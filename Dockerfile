@@ -2,9 +2,9 @@ FROM php:8.3-cli
 
 # Install system dependencies & PHP extensions
 RUN apt-get update && apt-get install -y \
-    git curl zip unzip libsqlite3-dev libonig-dev libxml2-dev \
+    git curl zip unzip libsqlite3-dev libcurl4-openssl-dev \
     nodejs npm \
-    && docker-php-ext-install pdo_sqlite mbstring xml curl bcmath
+    && docker-php-ext-install pdo_sqlite bcmath
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
